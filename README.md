@@ -7,6 +7,9 @@ Sdílené PowerShell moduly pro obecné skripty. Přidává se jako git submodul
 | Modul | Popis |
 |---|---|
 | `Add-Log.ps1` | Obecná logovací funkce. Formát: `[YYYY-MM-DD HH:mm:ss.fff] (+n.nnn) [LEVEL] Message` |
+| `ConvertTo-Ascii.ps1` | Převod textu na ASCII (odstraní diakritiku, ostatní ne-ASCII znaky nahradí `?`). |
+| `Format-ErrorRecord.ps1` | Typ výjimky, zpráva a zásobník skriptu jedním řádkem. |
+| `Write-RunLog.ps1` | Zápis do detailního a hlavního logu běhu přes Add-Log (vyžaduje Add-Log.ps1 a ConvertTo-Ascii.ps1). |
 
 ## Použití
 
