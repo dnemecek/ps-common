@@ -13,7 +13,7 @@
     Text zpravy k zalogovani.
 
 .PARAMETER Level
-    Uroven logu: INFO, WARNING, ERROR, DEBUG.
+    Uroven logu: INFO, WARNING, ERROR, DEBUG, FATAL.
     Vychozi: INFO.
 
 .PARAMETER LogFile
@@ -44,7 +44,7 @@ function Add-Log {
         [string]$Message,
 
         [Parameter(Mandatory = $false)]
-        [ValidateSet('INFO', 'WARNING', 'ERROR', 'DEBUG')]
+        [ValidateSet('INFO', 'WARNING', 'ERROR', 'DEBUG', 'FATAL')]
         [string]$Level = 'INFO',
 
         [Parameter(Mandatory = $true)]
@@ -55,15 +55,19 @@ function Add-Log {
     )
 
     $logFolder = Split-Path $LogFile -Parent
-    if (-not (Test-Path $logFolder)) {
+    # -LiteralPath: hranate zavorky v ceste nejsou zastupny vzor.
+    if (-not (Test-Path -LiteralPath $logFolder)) {
         New-Item -ItemType Directory -Path $logFolder -Force | Out-Null
     }
 
-    $timestamp = Get-Date -Format "yyyy-MM-dd HH:mm:ss.fff"
-    $elapsed = ((Get-Date) - $StartTime).TotalSeconds.ToString("0.000")
+    # InvariantCulture: format casu nezavisly na kulture uctu (napr. cs-CZ by zapsal desetinnou carku).
+    $invariant = [System.Globalization.CultureInfo]::InvariantCulture
+    $now = Get-Date
+    $timestamp = $now.ToString("yyyy-MM-dd HH:mm:ss.fff", $invariant)
+    $elapsed = ($now - $StartTime).TotalSeconds.ToString("0.000", $invariant)
     $logMessage = "[$timestamp] (+$elapsed) [$Level] $Message"
 
-    Add-Content -Path $LogFile -Value $logMessage -Encoding ASCII
+    Add-Content -LiteralPath $LogFile -Value $logMessage -Encoding ASCII
 
     Write-Verbose $logMessage
 }

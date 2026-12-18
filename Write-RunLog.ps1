@@ -11,7 +11,7 @@
     Text zpravy.
 
 .PARAMETER Level
-    INFO, WARNING, ERROR. Vychozi INFO.
+    INFO, WARNING, ERROR, FATAL. Vychozi INFO.
 
 .PARAMETER Main
     Zapsat i do hlavniho logu.
@@ -42,7 +42,7 @@
 function Write-RunLog {
     param(
         [Parameter(Mandatory = $true, Position = 0)][string]$Message,
-        [ValidateSet('INFO', 'WARNING', 'ERROR')][string]$Level = 'INFO',
+        [ValidateSet('INFO', 'WARNING', 'ERROR', 'FATAL')][string]$Level = 'INFO',
         [switch]$Main,
         [Parameter(Mandatory = $true)][string]$MainLog,
         [Parameter(Mandatory = $true)][string]$DetailLog,
